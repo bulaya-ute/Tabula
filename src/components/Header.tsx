@@ -55,7 +55,7 @@ export function Header({ activeTool, onNavigateHome, onSelectTool, onOpenRulesLi
           {/* Left */}
           <div className="flex items-center gap-2 min-w-0">
             <button onClick={onNavigateHome} className="font-bold text-slate-900 dark:text-white text-sm shrink-0 hover:opacity-75 transition-opacity">
-              Tabula
+              SheetKit
             </button>
             {activeTool && (
               <>

@@ -1,4 +1,4 @@
-# Tabula
+# SheetKit
 
 A fully client-side spreadsheet utility. All file parsing and processing happens in the browser — files never leave your machine.
 
@@ -15,8 +15,8 @@ A fully client-side spreadsheet utility. All file parsing and processing happens
 | File Comparator | ✅ | Diff two files using configurable column mappings and primary keys |
 | Deduplicator | ✅ | Remove or flag duplicate rows by key columns |
 | Empty Row / Column Remover | ✅ | Strip entirely blank rows or columns |
-| File Splitter | 🚧 | Split a file by row count or target number of files |
-| Column Populator | 🚧 | Populate columns using composable, reusable lookup rules |
+| File Splitter | ✅ | Split a file by row count or target number of files |
+| Column Populator | ✅ | Populate columns using composable, reusable lookup rules |
 | Column Stats | 📋 | Count, unique values, min/max, frequency distribution |
 | Pivot Summary | 📋 | Group and aggregate rows |
 | Row Filter | 📋 | Keep or exclude rows by condition |

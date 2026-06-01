@@ -19,12 +19,12 @@ export default function App() {
   const [stubModal, setStubModal] = useState<string | null>(null);
   const [rulesLibraryOpen, setRulesLibraryOpen] = useState(false);
   const [theme, setTheme] = useState<Theme>(() =>
-    (localStorage.getItem('tb-theme') as Theme) ?? 'light'
+    (localStorage.getItem('sk-theme') as Theme) ?? 'light'
   );
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
-    localStorage.setItem('tb-theme', theme);
+    localStorage.setItem('sk-theme', theme);
   }, [theme]);
 
   useEffect(() => {

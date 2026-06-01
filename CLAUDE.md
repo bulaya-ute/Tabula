@@ -15,7 +15,7 @@ There is no test suite.
 
 ## Architecture
 
-Tabula is a **fully client-side** spreadsheet utility app — all file parsing and processing happens in the browser with no backend. Files never leave the user's machine.
+SheetKit is a **fully client-side** spreadsheet utility app — all file parsing and processing happens in the browser with no backend. Files never leave the user's machine.
 
 ### Navigation model
 

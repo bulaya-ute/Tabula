@@ -28,7 +28,7 @@ export function ToolGrid({ tools, onSelectTool }: Props) {
       {/* Hero */}
       <div className="text-center mb-10">
         <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white tracking-tight mb-3">
-          Tabula
+          SheetKit
         </h1>
         <p className="text-slate-500 dark:text-slate-400 text-lg max-w-xl mx-auto">
           A local-first spreadsheet toolkit. Your data never leaves the browser.

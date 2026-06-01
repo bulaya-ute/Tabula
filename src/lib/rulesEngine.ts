@@ -3,7 +3,7 @@ import type { CellValue, FileData } from '../types';
 import { RULES_SCHEMA_VERSION } from '../types/rules';
 import { fuzzyScore, levenshteinScore } from './matching';
 
-const STORAGE_KEY = 'tb-rules-library';
+const STORAGE_KEY = 'sk-rules-library';
 
 export function loadRules(): UserRule[] {
   try {
