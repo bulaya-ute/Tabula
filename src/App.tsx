@@ -14,17 +14,34 @@ function ActiveTool({ component: C }: { component: ComponentType }) {
 
 const getHashView = () => window.location.hash.replace(/^#/, '') || 'home';
 
+function getSystemDark(): boolean {
+  try { return window.matchMedia('(prefers-color-scheme: dark)').matches; }
+  catch { return true; }
+}
+
 export default function App() {
   const [view, setView] = useState<string>(getHashView);
   const [stubModal, setStubModal] = useState<string | null>(null);
   const [rulesLibraryOpen, setRulesLibraryOpen] = useState(false);
   const [theme, setTheme] = useState<Theme>(() =>
-    (localStorage.getItem('sk-theme') as Theme) ?? 'light'
+    (localStorage.getItem('sk-theme') as Theme) ?? 'system'
   );
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
+    const applyDark = (t: Theme) => {
+      const isDark = t === 'dark' || (t === 'system' && getSystemDark());
+      document.documentElement.classList.toggle('dark', isDark);
+    };
+    applyDark(theme);
     localStorage.setItem('sk-theme', theme);
+
+    if (theme !== 'system') return;
+    try {
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      const handler = () => applyDark('system');
+      mq.addEventListener('change', handler);
+      return () => mq.removeEventListener('change', handler);
+    } catch { /* matchMedia not supported */ }
   }, [theme]);
 
   useEffect(() => {
@@ -41,7 +58,6 @@ export default function App() {
     if (tool.stub) { setStubModal(tool.name); return; }
     window.location.hash = id;
   };
-  const toggleTheme  = () => setTheme(t => (t === 'light' ? 'dark' : 'light'));
 
   return (
     <RulesProvider>
@@ -53,7 +69,7 @@ export default function App() {
             onSelectTool={selectTool}
             onOpenRulesLibrary={() => setRulesLibraryOpen(true)}
             theme={theme}
-            onToggleTheme={toggleTheme}
+            onSetTheme={setTheme}
           />
           {activeTool
             ? <ActiveTool component={activeTool.component!} />

@@ -4,7 +4,7 @@ export type { ComponentType };
 export type OutputFormat = 'xlsx' | 'csv';
 export type TrimOption = 'all' | 'left' | 'right' | 'none';
 export type ToastType = 'success' | 'error' | 'warning' | 'info';
-export type Theme = 'light' | 'dark';
+export type Theme = 'light' | 'dark' | 'system';
 export type CellValue = string | number | null;
 
 export interface FileData {
