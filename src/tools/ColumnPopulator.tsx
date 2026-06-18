@@ -54,6 +54,12 @@ const PRIMITIVE_GROUPS: { label: string; options: { value: string; label: string
       { value: 'primitive:fetch_by_index', label: 'Fetch by index (configure in Rules Library)' },
     ],
   },
+  {
+    label: 'Date',
+    options: [
+      { value: 'primitive:format_date', label: 'Format date (configure in Rules Library)' },
+    ],
+  },
 ];
 
 function makePrimitiveStep(stepType: string): RuleStep {
@@ -62,6 +68,7 @@ function makePrimitiveStep(stepType: string): RuleStep {
     case 'read_column':    return { type: 'read_column', column: null };
     case 'lookup_match':   return { type: 'lookup_match', lookupAlias: null, matchColumn: null, algorithm: 'fuzzy', threshold: 0.75, outputType: 'value', defaultValue: '' };
     case 'fetch_by_index': return { type: 'fetch_by_index', lookupAlias: null, columnName: null, defaultValue: '#NO_MATCH' };
+    case 'format_date':    return { type: 'format_date', outputFormat: 'D/M/YYYY', onError: 'skip', defaultValue: '' };
     default:               return { type: stepType as SimpleStepType };
   }
 }

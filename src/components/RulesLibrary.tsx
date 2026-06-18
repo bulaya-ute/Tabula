@@ -4,7 +4,7 @@ import { generateId, getPromotedArgs, wouldCreateCycle } from '../lib/rulesEngin
 import {
   STEP_COLOR, STEP_LABELS,
   type RuleStep, type UserRule,
-  type LookupMatchStep, type FetchByIndexStep,
+  type LookupMatchStep, type FetchByIndexStep, type FormatDateStep,
 } from '../types/rules';
 
 // ---- Shared input styles ----
@@ -118,6 +118,32 @@ function StepConfig({
     );
   }
 
+  if (step.type === 'format_date') {
+    const s = step as FormatDateStep;
+    return (
+      <div className="space-y-1.5">
+        <UnboundField label="Output format" value={s.outputFormat} onChange={v => patch({ outputFormat: v })} placeholder="D/M/YYYY" />
+        <div className="flex items-center gap-2">
+          <span className="text-xs text-slate-500 dark:text-slate-400 w-32 shrink-0">On error</span>
+          <select value={s.onError} onChange={e => patch({ onError: e.target.value as FormatDateStep['onError'] })} className={SELECT}>
+            <option value="skip">Skip — leave value unchanged</option>
+            <option value="default">Use default value</option>
+          </select>
+        </div>
+        {s.onError === 'default' && (
+          <div className="flex items-center gap-2">
+            <span className="text-xs text-slate-500 dark:text-slate-400 w-32 shrink-0">Default</span>
+            <input value={s.defaultValue} onChange={e => patch({ defaultValue: e.target.value })} placeholder="(empty)" className={`flex-1 ${INPUT}`} />
+          </div>
+        )}
+        <p className="text-xs text-slate-400">
+          Tokens: YYYY, YY, MMMM, MMM, MM, M, DD, D. Recognises ISO (2026-06-18), written-month (18 June 2026), and
+          numeric (18/6/2026) dates. Numeric dates where day and month can't be told apart (e.g. 3/6/2026) are treated as errors.
+        </p>
+      </div>
+    );
+  }
+
   if (step.type === 'rule_ref') {
     const ref = allRules.find(r => r.id === step.ruleId);
     const promoted = ref ? getPromotedArgs(ref, allRules) : [];
@@ -170,6 +196,7 @@ function makeStep(type: string, allRules: UserRule[], currentRuleId: string): Ru
     case 'read_column':    return { type: 'read_column', column: null };
     case 'lookup_match':   return { type: 'lookup_match', lookupAlias: null, matchColumn: null, algorithm: 'fuzzy', threshold: 0.75, outputType: 'value', defaultValue: '' };
     case 'fetch_by_index': return { type: 'fetch_by_index', lookupAlias: null, columnName: null, defaultValue: '#NO_MATCH' };
+    case 'format_date':    return { type: 'format_date', outputFormat: 'D/M/YYYY', onError: 'skip', defaultValue: '' };
     case 'rule_ref':
       if (eligible.length === 0) return null;
       return { type: 'rule_ref', ruleId: eligible[0].id, boundArgs: {} };
@@ -366,6 +393,9 @@ export function RulesLibrary({ onClose }: { onClose: () => void }) {
                   <optgroup label="Lookup">
                     <option value="lookup_match">Lookup match</option>
                     <option value="fetch_by_index">Fetch by index</option>
+                  </optgroup>
+                  <optgroup label="Date">
+                    <option value="format_date">Format date</option>
                   </optgroup>
                   {eligibleRefs.length > 0 && (
                     <optgroup label="User rules">

@@ -2,6 +2,7 @@ import type { UserRule, RuleStep, PromotedArg, ColumnAssignment } from '../types
 import type { CellValue, FileData } from '../types';
 import { RULES_SCHEMA_VERSION } from '../types/rules';
 import { fuzzyScore, levenshteinScore } from './matching';
+import { parseFlexibleDate, formatDate } from './dateParsing';
 
 const STORAGE_KEY = 'sk-rules-library';
 
@@ -69,6 +70,10 @@ export function getPromotedArgs(rule: UserRule, allRules: UserRule[], prefix = '
         }
         break;
       }
+      case 'format_date':
+        if (step.outputFormat === null)
+          args.push({ key: `${sp}outputFormat`, label: `output format (step ${si + 1})` });
+        break;
     }
   });
   return args;
@@ -138,6 +143,12 @@ function execStep(step: RuleStep, input: string, ctx: ExecCtx, bound: Record<str
       if (isNaN(ri) || ri < 0 || ri >= lf.rows.length) return step.defaultValue;
       const ci = lf.headers.indexOf(colNm);
       return ci >= 0 ? String(lf.rows[ri][ci] ?? '') : step.defaultValue;
+    }
+    case 'format_date': {
+      const fmt = resolveArg(bound, `${sp}outputFormat`, step.outputFormat);
+      const parsed = parseFlexibleDate(input);
+      if (!parsed) return step.onError === 'default' ? step.defaultValue : input;
+      return formatDate(parsed, fmt);
     }
     case 'rule_ref': {
       const ref = ctx.allRules.find(r => r.id === step.ruleId);

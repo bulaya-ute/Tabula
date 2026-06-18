@@ -42,3 +42,20 @@ Tools are built as step-by-step flows using `StepCard` (collapsible/hidden until
 ### Styling
 
 Tailwind CSS 3 with dark mode via the `dark:` variant. Dark mode is toggled by adding/removing the `dark` class on `<html>`, persisted to `localStorage` as `tb-theme`.
+
+### Rules Library / Column Populator
+
+The Column Populator tool (`src/tools/ColumnPopulator.tsx`) is built on a global, persisted rules engine rather than being self-contained like other tools:
+
+- **Storage & state**: `RulesProvider` (`src/context/RulesContext.tsx`) holds the `UserRule[]` library in state and persists it to `localStorage` under `sk-rules-library`, versioned by `RULES_SCHEMA_VERSION` (`src/types/rules.ts`) — a mismatch wipes the library rather than migrating it.
+- **Rule shape**: a `UserRule` is an ordered list of `RuleStep`s (trim/case transforms, round, read a column, row/col index, fuzzy/levenshtein lookup match against another uploaded file, fetch-by-index, or a nested reference to another rule via `rule_ref`). Steps can leave fields `null` to become "promoted args" — unbound parameters that must be supplied (or further promoted) at the point the rule is used.
+- **Execution**: `src/lib/rulesEngine.ts` is the engine — `execRule`/`execStep` run a rule's steps against a per-row `ExecCtx` (current file headers/row, lookup files keyed by alias, all rules for resolving `rule_ref`), and `applyAssignments` maps each output column to a rule + seed value across all rows. `getPromotedArgs` recurses through `rule_ref` chains to collect every still-unbound arg; `wouldCreateCycle` guards against rules referencing each other recursively.
+- **Cross-tool reuse**: because the library lives in `RulesContext` at the app level (not inside the tool component), rules built in one Column Populator session persist across tools/reloads and are edited via `RulesLibrary.tsx`.
+- Fuzzy/levenshtein scoring used by `lookup_match` lives in `src/lib/matching.ts`.
+
+### Docs
+
+- `docs/tools.md` — per-tool functional descriptions
+- `docs/roadmap.md` — locked-in planned features
+- `docs/column-populator-design.md` — full design spec for the rules engine above
+- `test-data/` — sample inputs/expected outputs per tool, used for manual verification (no automated test suite)

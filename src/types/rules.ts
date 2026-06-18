@@ -26,10 +26,16 @@ export interface RuleRefStep       {
   ruleId:    string;
   boundArgs: Record<string, string>;
 }
+export interface FormatDateStep    {
+  type:         'format_date';
+  outputFormat: string | null;
+  onError:      'skip' | 'default';
+  defaultValue: string;
+}
 
 export type RuleStep =
   | SimpleStep | RoundStep | ReadColumnStep
-  | LookupMatchStep | FetchByIndexStep | RuleRefStep;
+  | LookupMatchStep | FetchByIndexStep | RuleRefStep | FormatDateStep;
 
 export interface UserRule {
   id:    string;
@@ -66,6 +72,7 @@ export const STEP_LABELS: Record<string, string> = {
   lookup_match:   'Lookup match',
   fetch_by_index: 'Fetch by index',
   rule_ref:       'Use rule',
+  format_date:    'Format date',
 };
 
 export const STEP_COLOR: Record<string, string> = {
@@ -82,4 +89,5 @@ export const STEP_COLOR: Record<string, string> = {
   lookup_match:   'bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300',
   fetch_by_index: 'bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300',
   rule_ref:       'bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300',
+  format_date:    'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300',
 };
