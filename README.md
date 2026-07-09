@@ -19,7 +19,7 @@ A fully client-side spreadsheet utility. All file parsing and processing happens
 | Column Populator | ✅ | Populate columns using composable, reusable lookup rules |
 | Column Stats | 📋 | Count, unique values, min/max, frequency distribution |
 | Pivot Summary | 📋 | Group and aggregate rows |
-| Row Filter | 📋 | Keep or exclude rows by condition |
+| Row Filter | ✅ | Keep or exclude rows by condition |
 | Find & Replace | 📋 | Bulk find and replace cell values |
 | Type Enforcer | 📋 | Force columns to a specific data type |
 

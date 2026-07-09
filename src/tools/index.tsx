@@ -10,6 +10,7 @@ import { Deduplicator }    from './Deduplicator';
 import { EmptyRowRemover }  from './EmptyRowRemover';
 import { FileSplitter }    from './FileSplitter';
 import { ColumnPopulator } from './ColumnPopulator';
+import { RowFilter }       from './RowFilter';
 
 /* ── Icons ─────────────────────────────────────────────────────────────── */
 
@@ -248,7 +249,7 @@ export const TOOLS: Tool[] = [
     category: 'Cleaning',
     keywords: ['filter', 'where', 'condition', 'rows', 'query', 'search'],
     icon: Icon.Filter,
-    stub: true,
+    component: RowFilter,
   },
   {
     id: 'find-replace',
