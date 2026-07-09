@@ -56,22 +56,22 @@ A pre-built image is published to the GitHub Container Registry on every push to
 ### Quick start
 
 ```bash
-docker run -d -p 3000:80 --name sheetkit --restart unless-stopped ghcr.io/bulaya-ute/sheetkit:latest
+docker run -d -p 5370:80 --name sheetkit --restart unless-stopped ghcr.io/bulaya-ute/sheetkit:latest
 ```
 
-Then open [http://localhost:3000](http://localhost:3000). Swap `3000` for any port you prefer.
+Then open [http://localhost:5370](http://localhost:5370). Swap `5370` for any port you prefer.
 
 ### Specific version
 
 ```bash
-docker run -d -p 3000:80 --name sheetkit --restart unless-stopped ghcr.io/bulaya-ute/sheetkit:0.1.0
+docker run -d -p 5370:80 --name sheetkit --restart unless-stopped ghcr.io/bulaya-ute/sheetkit:0.1.0
 ```
 
 ### Build from source
 
 ```bash
 docker build -t sheetkit .
-docker run -d -p 3000:80 --name sheetkit sheetkit
+docker run -d -p 5370:80 --name sheetkit sheetkit
 ```
 
 ### Portainer
@@ -82,13 +82,13 @@ docker run -d -p 3000:80 --name sheetkit sheetkit
 2. Name it `sheetkit`.
 3. Paste the contents of [`docker-compose.yml`](docker-compose.yml) into the web editor (or point it at this repository's URL).
 4. Click **Deploy the stack**.
-5. SheetKit will be available on port `3000`. Edit the host port in the compose file before deploying if needed.
+5. SheetKit will be available on port `5370`. Edit the host port in the compose file before deploying if needed.
 
 **Using a Container manually:**
 
 1. Go to **Containers → Add container**.
 2. Set **Image** to `ghcr.io/bulaya-ute/sheetkit:latest`.
-3. Under **Network ports**, publish container port `80` to host port `3000`.
+3. Under **Network ports**, publish container port `80` to host port `5370`.
 4. Under **Restart policy**, select **Unless stopped**.
 5. Click **Deploy the container**.
 
