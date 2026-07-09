@@ -1,0 +1,7 @@
+services:
+  sheetkit:
+    image: ghcr.io/bulaya-ute/sheetkit:latest
+    container_name: sheetkit
+    ports:
+      - "3000:80"
+    restart: unless-stopped

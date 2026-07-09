@@ -49,6 +49,49 @@ npm run preview   # Serve the production build locally
 
 There is no test suite. Sample input files and expected outputs for all implemented tools are in [`test-data/`](test-data/).
 
+## Docker
+
+A pre-built image is published to the GitHub Container Registry on every push to `main` and on every tagged release.
+
+### Quick start
+
+```bash
+docker run -d -p 3000:80 --name sheetkit --restart unless-stopped ghcr.io/bulaya-ute/sheetkit:latest
+```
+
+Then open [http://localhost:3000](http://localhost:3000). Swap `3000` for any port you prefer.
+
+### Specific version
+
+```bash
+docker run -d -p 3000:80 --name sheetkit --restart unless-stopped ghcr.io/bulaya-ute/sheetkit:0.1.0
+```
+
+### Build from source
+
+```bash
+docker build -t sheetkit .
+docker run -d -p 3000:80 --name sheetkit sheetkit
+```
+
+### Portainer
+
+**Using a Stack (recommended):**
+
+1. In Portainer, go to **Stacks → Add stack**.
+2. Name it `sheetkit`.
+3. Paste the contents of [`docker-compose.yml`](docker-compose.yml) into the web editor (or point it at this repository's URL).
+4. Click **Deploy the stack**.
+5. SheetKit will be available on port `3000`. Edit the host port in the compose file before deploying if needed.
+
+**Using a Container manually:**
+
+1. Go to **Containers → Add container**.
+2. Set **Image** to `ghcr.io/bulaya-ute/sheetkit:latest`.
+3. Under **Network ports**, publish container port `80` to host port `3000`.
+4. Under **Restart policy**, select **Unless stopped**.
+5. Click **Deploy the container**.
+
 ## Documentation
 
 - [`docs/tools.md`](docs/tools.md) — detailed description of each tool
